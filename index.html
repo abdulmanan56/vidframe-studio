@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VidFrame Studio — Smart Video Reframer</title>
+
+  <!-- Author & SEO / Social Meta Tags -->
+  <meta name="author" content="Abdulmanan" />
+  <meta name="description" content="VidFrame Studio — A 100% browser-based video reframer by Abdulmanan. Convert landscape videos to TikTok, Reels, Shorts & smart AI podcast layouts with zero uploads." />
+  <meta property="og:title" content="VidFrame Studio — Smart Video Reframer" />
+  <meta property="og:description" content="Reframe videos for TikTok, Reels & Podcasts right in your browser. Created by Abdulmanan." />
+  <meta property="og:type" content="website" />
+
+  <!-- Favicon (Custom SVG Icon) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='40' y2='40'%3E%3Cstop offset='0%25' stop-color='%236c5ce7'/%3E%3Cstop offset='100%25' stop-color='%2300e5a0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='36' height='36' rx='10' fill='%23181b24' stroke='url(%23g)' stroke-width='2'/%3E%3Cpath d='M9 14V10h4M27 10h4v4M9 26v4h4M27 30h4v-4' stroke='url(%23g)' stroke-width='2.2' stroke-linecap='round' fill='none'/%3E%3Cpath d='M17 14.5L25.5 20L17 25.5z' fill='url(%23g)'/%3E%3C/svg%3E" />
+
+  <!-- Stylish Serif & Sans Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <script type="module" crossorigin src="/vidframe-studio/assets/index-Ras01kDP.js"></script>
+  <link rel="stylesheet" crossorigin href="/vidframe-studio/assets/index-ot7wYR4w.css">
+</head>
+<body>
+  <!-- Hidden SVG Filters for Subtle Natural Sharpening -->
+  <svg width="0" height="0" style="position:absolute; width:0; height:0; overflow:hidden; pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="sharpen-natural" color-interpolation-filters="sRGB">
+        <feConvolveMatrix order="3" kernelMatrix="0 -0.14 0  -0.14 1.56 -0.14  0 -0.14 0" preserveAlpha="true" />
+      </filter>
+      <filter id="sharpen-crisp" color-interpolation-filters="sRGB">
+        <feConvolveMatrix order="3" kernelMatrix="0 -0.20 0  -0.20 1.80 -0.20  0 -0.20 0" preserveAlpha="true" />
+      </filter>
+    </defs>
+  </svg>
+
+  <header class="topbar">
+    <div class="brand">
+      <!-- Custom Stylish Logo Icon -->
+      <div class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="vfGrad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#6c5ce7"/>
+              <stop offset="100%" stop-color="#00e5a0"/>
+            </linearGradient>
+            <linearGradient id="vfBg" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#28243f"/>
+              <stop offset="100%" stop-color="#151724"/>
+            </linearGradient>
+          </defs>
+          <rect x="1.5" y="1.5" width="37" height="37" rx="10" fill="url(#vfBg)" stroke="url(#vfGrad)" stroke-width="1.8"/>
+          <path d="M9.5 14.5V11C9.5 10.1716 10.1716 9.5 11 9.5H14.5" stroke="url(#vfGrad)" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M25.5 9.5H29C29.8284 9.5 30.5 10.1716 30.5 11V14.5" stroke="url(#vfGrad)" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M9.5 25.5V29C9.5 29.8284 10.1716 30.5 11 30.5H14.5" stroke="url(#vfGrad)" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M25.5 30.5H29C29.8284 30.5 30.5 29.8284 30.5 29V25.5" stroke="url(#vfGrad)" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M16.8 14.2C16.8 13.4 17.65 12.9 18.35 13.3L26 18.9C26.6 19.35 26.6 20.25 26 20.7L18.35 26.3C17.65 26.7 16.8 26.2 16.8 25.4V14.2Z" fill="url(#vfGrad)"/>
+        </svg>
+      </div>
+
+      <div class="brand-lockup">
+        <h1>VidFrame</h1>
+        <span class="brand-sub">STUDIO</span>
+      </div>
+
+      <span class="badge">100% Browser • No Upload</span>
+    </div>
+
+    <div class="top-actions">
+      <button id="changeVideoBtn" class="btn secondary hidden">Change Video</button>
+      <button id="exportBtn" class="btn primary" disabled>Export MP4</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="stage">
+      <div id="dropzone" class="dropzone">
+        <div class="drop-icon">🎬</div>
+        <h2>Drop your video here</h2>
+        <p>or click to browse (MP4, MOV, WebM)</p>
+        <input type="file" id="fileInput" accept="video/*" hidden />
+      </div>
+
+      <div id="previewWrap" class="preview-wrap hidden">
+        <div class="preview-container">
+          <canvas id="previewCanvas"></canvas>
+          <video id="sourceVideo" playsinline hidden></video>
+
+          <!-- Single Row Controls -->
+          <div class="player-bar single-row">
+            <button id="playPauseBtn" class="icon-btn" title="Play/Pause (Space)">⏸</button>
+            <span id="currentTime" class="time-text">0:00</span>
+            <input type="range" id="timelineRange" class="timeline-slider" min="0" max="100" step="0.1" value="0" />
+            <span id="totalDuration" class="time-text">0:00</span>
+            <span class="divider"></span>
+            <button id="muteBtn" class="icon-btn" title="Mute/Unmute">🔊</button>
+            <input type="range" id="volumeRange" class="volume-slider" min="0" max="1" step="0.05" value="0.8" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="inspector">
+      <div class="panel">
+        <h3>Aspect Ratio</h3>
+        <div class="ratio-grid" id="ratioGrid">
+          <button class="ratio-btn active" data-w="9" data-h="16">9:16 <small>TikTok / Reels</small></button>
+          <button class="ratio-btn" data-w="1" data-h="1">1:1 <small>Square</small></button>
+          <button class="ratio-btn" data-w="4" data-h="5">4:5 <small>IG Feed</small></button>
+          <button class="ratio-btn" data-w="16" data-h="9">16:9 <small>YouTube</small></button>
+          <button class="ratio-btn" data-w="4" data-h="3">4:3 <small>Classic</small></button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Framing Mode</h3>
+        <div class="mode-group" id="modeGroup">
+          <button class="mode-btn active" data-mode="blur">Fit + Blur</button>
+          <button class="mode-btn" data-mode="crop">Manual Crop</button>
+          <button class="mode-btn" data-mode="smart">Smart Podcast</button>
+        </div>
+      </div>
+
+      <!-- Blur Panel -->
+      <div class="panel" id="blurPanel">
+        <h3>Blur Intensity: <span id="blurValue">20</span>px</h3>
+        <input type="range" id="blurRange" min="0" max="60" value="20" />
+      </div>
+
+      <!-- Manual Crop Panel -->
+      <div class="panel hidden" id="cropPanel">
+        <h3>Adjust Crop</h3>
+        <p class="hint">Drag directly on the video preview to reposition.</p>
+        <h3 style="margin-top: 10px;">Zoom: <span id="zoomValue">1.00</span>x</h3>
+        <input type="range" id="zoomRange" min="1" max="2.5" step="0.05" value="1" />
+        <button id="resetCropBtn" class="btn secondary full-width" style="margin-top: 12px;">Reset Position</button>
+      </div>
+
+      <!-- SMART PODCAST PANEL -->
+      <div class="panel hidden" id="smartPanel">
+        <h3>🎙️ Smart Podcast (AI)</h3>
+        <p class="hint" id="smartStatus">Scan video to detect speakers automatically.</p>
+        
+        <button id="scanSpeakersBtn" class="btn primary full-width" style="margin-bottom: 12px;">
+          🔍 Scan & Detect Speakers
+        </button>
+
+        <h3>Layout Mode</h3>
+        <div class="mode-group" id="smartLayoutGroup" style="margin-bottom: 10px;">
+          <button class="mode-btn active" data-layout="single">Active</button>
+          <button class="mode-btn" data-layout="split">Split 2</button>
+          <button class="mode-btn" data-layout="group">Group</button>
+        </div>
+
+        <label class="checkbox-row" id="splitHighlightWrap">
+          <input type="checkbox" id="splitHighlightChk" checked />
+          <span>Highlight active speaker in Split</span>
+        </label>
+
+        <h3 style="margin-top: 10px;">Camera Transition</h3>
+        <div class="mode-group" id="smartStyleGroup" style="margin-bottom: 12px;">
+          <button class="mode-btn active" data-style="smooth">Smooth Pan</button>
+          <button class="mode-btn" data-style="cut">Hard Cut</button>
+        </div>
+
+        <h3>Focus Zoom: <span id="smartZoomValue">1.35</span>x</h3>
+        <input type="range" id="smartZoomRange" min="1" max="2.2" step="0.05" value="1.35" />
+      </div>
+
+      <!-- Enhance Panel -->
+      <div class="panel" id="enhancePanel">
+        <h3>✨ Enhance Quality</h3>
+        <div class="mode-group" id="enhanceGroup" style="margin-bottom: 8px;">
+          <button class="mode-btn active" data-enhance="off">Off</button>
+          <button class="mode-btn" data-enhance="natural">Natural</button>
+          <button class="mode-btn" data-enhance="crisp">Crisp (Zoom)</button>
+        </div>
+        <p class="hint" style="margin-bottom:0;">
+          Subtle sharpness for zoomed/vertical videos. Keeps original look, no over-processing.
+        </p>
+      </div>
+
+      <!-- Export Settings Panel -->
+      <div class="panel" id="exportSettingsPanel">
+        <h3>Export Settings</h3>
+        <div class="mode-group" id="resGroup" style="margin-bottom: 8px;">
+          <button class="mode-btn" data-res="720">720p</button>
+          <button class="mode-btn active" data-res="1080">1080p</button>
+          <button class="mode-btn" data-res="1440">2K</button>
+        </div>
+        <div class="mode-group" id="qualityGroup">
+          <button class="mode-btn active" data-bitrate="6000000">Standard</button>
+          <button class="mode-btn" data-bitrate="10000000">High</button>
+        </div>
+      </div>
+
+      <div class="panel info-panel hidden" id="infoPanel">
+        <h3>Video Info</h3>
+        <p><strong>File:</strong> <span id="infoName">-</span></p>
+        <p><strong>Size:</strong> <span id="infoRes">-</span></p>
+        <p><strong>Duration:</strong> <span id="infoDur">-</span></p>
+      </div>
+    </aside>
+  </main>
+
+  <!-- FOOTER / CREATOR BAR -->
+  <footer class="studio-footer">
+    <div class="footer-left">
+      <span>© 2026 <strong>VidFrame Studio</strong></span>
+      <span class="footer-dot">•</span>
+      <button id="openAboutBtn" class="creator-link">A Project by <strong>Abdulmanan</strong></button>
+    </div>
+
+    <div class="footer-right">
+      <span class="footer-intro-short">Built for creators • 100% local processing</span>
+            <div class="social-links">
+        <!-- TODO: Apna Instagram link yahan rakhein -->
+        <a href="https://www.instagram.com/hafiz_sandhu65?lqvp=dHA0ZW1wdXo0OGl2" target="_blank" rel="noopener noreferrer" class="social-pill" title="Instagram">
+          <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+          <span>Instagram</span>
+        </a>
+
+        <!-- TODO: Apna Facebook link yahan rakhein -->
+        <a href="https://www.facebook.com/hafiz.abdulmanan.sandhu" target="_blank" rel="noopener noreferrer" class="social-pill" title="Facebook">
+          <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+          </svg>
+          <span>Facebook</span>
+        </a>
+
+        <!-- TODO: Apna WhatsApp number yahan rakhein -->
+        <a href="https://wa.me/923316500961" target="_blank" rel="noopener noreferrer" class="social-pill wa-pill" title="WhatsApp">
+          <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+          </svg>
+          <span>WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- EXPORT PROGRESS OVERLAY -->
+  <div id="exportOverlay" class="export-overlay hidden">
+    <div class="export-modal">
+      <h2>Exporting Video...</h2>
+      <p id="exportStatusText">Rendering frames & copying original audio...</p>
+      <div class="progress-track">
+        <div id="exportProgressBar" class="progress-fill"></div>
+      </div>
+      <span id="exportPercent">0%</span>
+      <button id="cancelExportBtn" class="btn cancel-btn">Cancel Export</button>
+    </div>
+  </div>
+
+  <!-- ABOUT / CREATOR MODAL -->
+  <div id="aboutModal" class="export-overlay hidden">
+    <div class="about-card">
+      <button id="closeAboutBtn" class="about-close" aria-label="Close">✕</button>
+      <div class="about-header">
+        <div class="brand-logo" aria-hidden="true" style="width:44px;height:44px;">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="vfGradM" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#6c5ce7"/>
+                <stop offset="100%" stop-color="#00e5a0"/>
+              </linearGradient>
+            </defs>
+            <rect x="1.5" y="1.5" width="37" height="37" rx="10" fill="#1c1f2e" stroke="url(#vfGradM)" stroke-width="1.8"/>
+            <path d="M9.5 14.5V11C9.5 10.1716 10.1716 9.5 11 9.5H14.5M25.5 9.5H29C29.8284 9.5 30.5 10.1716 30.5 11V14.5M9.5 25.5V29C9.5 29.8284 10.1716 30.5 11 30.5H14.5M25.5 30.5H29C29.8284 30.5 30.5 29.8284 30.5 29V25.5" stroke="url(#vfGradM)" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M16.8 14.2C16.8 13.4 17.65 12.9 18.35 13.3L26 18.9C26.6 19.35 26.6 20.25 26 20.7L18.35 26.3C17.65 26.7 16.8 26.2 16.8 25.4V14.2Z" fill="url(#vfGradM)"/>
+          </svg>
+        </div>
+        <div>
+          <h2>VidFrame Studio</h2>
+          <p class="about-byline">A Project by <strong>Abdulmanan</strong></p>
+        </div>
+      </div>
+
+      <div class="about-body">
+        <p>
+          <strong>VidFrame Studio</strong> is a free, privacy-first video reframing tool created for content creators, podcasters, and editors. It lets you convert landscape or podcast videos into TikTok, Reels, Shorts, Square, and custom aspect ratios — directly in your browser.
+        </p>
+        <p>
+          Your videos are processed <strong>100% locally on your device</strong> and never uploaded to any server. Audio stays in original quality, and smart AI face tracking automatically keeps focus on the active speaker.
+        </p>
+
+                <div class="about-creator-box">
+          <h3>About the Creator</h3>
+          <div class="creator-profile">
+            <div class="creator-avatar-wrap">
+              <img 
+                src="/vidframe-studio/profile.jpg" 
+                alt="Abdulmanan" 
+                class="creator-avatar" 
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" 
+              />
+              <div class="creator-avatar-fallback" style="display:none;">A</div>
+            </div>
+            <div class="creator-text">
+              <p>
+                Hi, I am <strong>Abdulmanan</strong> — building practical, accessible tools for creators to save time and make better content without expensive software or privacy compromises.
+              </p>
+            </div>
+          </div>
+        </div>
+
+                <div class="about-links">
+          <a href="https://www.instagram.com/hafiz_sandhu65?lqvp=dHA0ZW1wdXo0OGl2" target="_blank" rel="noopener noreferrer" class="btn secondary">
+            <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+            <span>Instagram</span>
+          </a>
+
+          <a href="https://www.facebook.com/hafiz.abdulmanan.sandhu" target="_blank" rel="noopener noreferrer" class="btn secondary">
+            <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+            <span>Facebook</span>
+          </a>
+
+          <a href="https://wa.me/923316500961" target="_blank" rel="noopener noreferrer" class="btn primary">
+            <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+            </svg>
+            <span>WhatsApp Contact</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
